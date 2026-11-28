@@ -3,6 +3,42 @@
   "loader": "neoforge",
   "files": [
     {
+      "slug": "ae2-jei-integration",
+      "project_id": 1074338,
+      "file_id": 7727898,
+      "file_name": "ae2jeiintegration-1.2.1.jar",
+      "display_name": "AE2 JEI Integration 1.2.1",
+      "size": 91710,
+      "published": "2026-03-08",
+      "release_type": 1,
+      "side": "both",
+      "required_dependencies": [
+        {
+          "slug": "applied-energistics-2",
+          "project_id": 223794
+        },
+        {
+          "slug": "guideme",
+          "project_id": 1173950
+        },
+        {
+          "slug": "jei",
+          "project_id": 238222
+        },
+        {
+          "slug": "mezzconfig",
+          "project_id": 1689768
+        }
+      ],
+      "source": "https://www.curseforge.com/minecraft/mc-mods/ae2-jei-integration/files/7727898",
+      "download_url": "https://edge.forgecdn.net/files/7727/898/ae2jeiintegration-1.2.1.jar",
+      "metadata_paths": [
+        "META-INF/neoforge.mods.toml"
+      ],
+      "sha256": "2989c5d762d3f14a58b4db6519daaff81e719dff3445a2b39328948ac23e548b",
+      "sha512": "5aa19cdf7c97c2d2a24d74f8b84379222aa34b5ce86b86c7fb799526e8f268dfa080a4f587c9c96704b40430c7c728aa1b5391ae67346d702e2fe31e691b8c48"
+    },
+    {
       "slug": "ae2-network-analyser",
       "project_id": 961856,
       "file_id": 7622554,
@@ -1378,8 +1414,8 @@
   "errors": [],
   "pack": {
     "name": "M1 SciFi",
-    "version": "1.1.0",
-    "status": "worldgen-update"
+    "version": "1.1.1",
+    "status": "hotfix"
   },
   "neoforge": "21.1.267",
   "neoforge_installer": {
@@ -1396,12 +1432,13 @@
       "source": "compat/src"
     },
     {
-      "path": "mods/m1packclient-0.5.3.jar",
-      "file_name": "m1packclient-0.5.3.jar",
-      "sha256": "14a62f29191f35e3c55cd1c5bff5eb60c0234b4d6a67875632c436592f37c26e",
+      "path": "mods/m1packclient-0.5.4.jar",
+      "file_name": "m1packclient-0.5.4.jar",
+      "sha256": "c0b85048275623bc6956e2c41d782ea0676031dc42eeaf8a87febd541ef5cbe3",
       "side": "client",
       "source": "client/src",
-      "license": "MIT (code); supplied image and audio assets"
+      "license": "MIT (code); supplied image and audio assets",
+      "size": 56817390
     }
   ],
   "locked_at_utc": "2026-11-22T15:32:30+00:00",

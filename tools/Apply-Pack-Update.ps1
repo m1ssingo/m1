@@ -21,8 +21,14 @@ foreach ($side in @('client', 'server')) {
         throw ('The game directory must contain mods: ' + $root)
     }
     $spec = $plan.$side
-    if (-not ((Test-Path -LiteralPath (Join-Path $mods $spec.baseline)) -or
-              (Test-Path -LiteralPath (Join-Path $mods $spec.replacement)))) {
+    $baseline = Join-Path $mods $spec.baseline
+    $replacement = Join-Path $mods $spec.replacement
+    $matchesVersion = if ($spec.PSObject.Properties['baseline_sha256']) {
+        (Test-PinnedFile $baseline $spec.baseline_sha256) -or (Test-PinnedFile $replacement $spec.replacement_sha256)
+    } else {
+        (Test-Path -LiteralPath $baseline -PathType Leaf) -or (Test-Path -LiteralPath $replacement -PathType Leaf)
+    }
+    if (-not $matchesVersion) {
         throw ('The installed M1 version is outside the update range: ' + $root)
     }
     $targets += [pscustomobject]@{ root = $root; mods = $mods; spec = $spec; side = $side }
@@ -106,54 +112,87 @@ foreach ($target in $targets) {
         if (-not (Test-PinnedFile $from $file.sha256)) { throw ('Invalid update file: ' + $file.source) }
     }
 }
-$stamp = Get-Date -Format 'yyyyMMdd-HHmmss-fff'
-foreach ($target in $targets) {
-    $backup = Join-Path $target.root "m1-update-backups/$stamp"
-    foreach ($file in @($plan.shared) + @($target.spec.files)) {
-        $from = Join-Path $PSScriptRoot $file.source
-        $to = Join-Path $target.root $file.target
-        if (Test-Path -LiteralPath $to -PathType Leaf) {
-            $backupFile = Join-Path $backup $file.target
-            [void](New-Item -ItemType Directory -Path (Split-Path -Parent $backupFile) -Force)
-            Copy-Item -LiteralPath $to -Destination $backupFile
-        }
-        [void](New-Item -ItemType Directory -Path (Split-Path -Parent $to) -Force)
-        if ($target.side -eq 'client' -and (Merge-ClientPreset $file.target $from $to)) { continue }
-        if ($file.target -eq 'config/fallingtree.json' -and (Test-Path -LiteralPath $to -PathType Leaf)) {
-            $config = Get-Content -LiteralPath $to -Raw -Encoding UTF8 | ConvertFrom-Json
-            $default = Get-Content -LiteralPath $from -Raw -Encoding UTF8 | ConvertFrom-Json
-            if ($config.PSObject.Properties['trees'] -and $config.trees) {
-                foreach ($key in @('maxSize', 'maxScanSize')) {
-                    $config.trees | Add-Member -NotePropertyName $key -NotePropertyValue $default.trees.$key -Force
+$changed = [Collections.Generic.List[object]]::new()
+$locks = [Collections.Generic.List[IO.FileStream]]::new()
+
+function Backup-UpdateFile($Path, $BackupPath) {
+    if (Test-Path -LiteralPath $Path -PathType Container) {
+        throw ('A file is expected at ' + $Path)
+    }
+    $original = $null
+    if (Test-Path -LiteralPath $Path -PathType Leaf) {
+        [void](New-Item -ItemType Directory -Path (Split-Path -Parent $BackupPath) -Force)
+        Copy-Item -LiteralPath $Path -Destination $BackupPath
+        $original = $BackupPath
+    }
+    $changed.Add([pscustomobject]@{ path = $Path; original = $original })
+}
+
+$stamp = (Get-Date -Format 'yyyyMMdd-HHmmss-fff') + '-' + [guid]::NewGuid().ToString('N').Substring(0, 8)
+try {
+    foreach ($target in $targets) {
+        $backupRoot = Join-Path $target.root 'm1-update-backups'
+        [void](New-Item -ItemType Directory -Path $backupRoot -Force)
+        $locks.Add([IO.File]::Open((Join-Path $backupRoot 'update.lock'), 'OpenOrCreate', 'ReadWrite', 'None'))
+    }
+    foreach ($target in $targets) {
+        $backup = Join-Path $target.root "m1-update-backups/$stamp"
+        foreach ($file in @($plan.shared) + @($target.spec.files)) {
+            $from = Join-Path $PSScriptRoot $file.source
+            $to = Join-Path $target.root $file.target
+            if (Test-PinnedFile $to $file.sha256) { continue }
+            Backup-UpdateFile $to (Join-Path $backup $file.target)
+            [void](New-Item -ItemType Directory -Path (Split-Path -Parent $to) -Force)
+            if ($target.side -eq 'client' -and (Merge-ClientPreset $file.target $from $to)) { continue }
+            if ($file.target -eq 'config/fallingtree.json' -and (Test-Path -LiteralPath $to -PathType Leaf)) {
+                $config = Get-Content -LiteralPath $to -Raw -Encoding UTF8 | ConvertFrom-Json
+                $default = Get-Content -LiteralPath $from -Raw -Encoding UTF8 | ConvertFrom-Json
+                if ($config.PSObject.Properties['trees'] -and $config.trees) {
+                    foreach ($key in @('maxSize', 'maxScanSize')) {
+                        $config.trees | Add-Member -NotePropertyName $key -NotePropertyValue $default.trees.$key -Force
+                    }
+                    $json = $config | ConvertTo-Json -Depth 32
+                    [IO.File]::WriteAllText($to, $json + "`n", [Text.UTF8Encoding]::new($false))
+                    continue
                 }
-                $json = $config | ConvertTo-Json -Depth 32
-                [IO.File]::WriteAllText($to, $json + "`n", [Text.UTF8Encoding]::new($false))
-                continue
             }
+            Copy-Item -LiteralPath $from -Destination $to -Force
         }
-        Copy-Item -LiteralPath $from -Destination $to -Force
-    }
-    foreach ($mod in $plan.downloads) {
-        if ($mod.side -ne 'both' -and $mod.side -ne $target.side) { continue }
-        $relativePath = Get-DownloadPath $mod
-        $to = Join-Path $target.root $relativePath
-        if (Test-PinnedFile $to $mod.sha256) { continue }
-        if (Test-Path -LiteralPath $to -PathType Leaf) {
-            $backupFile = Join-Path $backup $relativePath
-            [void](New-Item -ItemType Directory -Path (Split-Path -Parent $backupFile) -Force)
-            Copy-Item -LiteralPath $to -Destination $backupFile
+        foreach ($mod in $plan.downloads) {
+            if ($mod.side -ne 'both' -and $mod.side -ne $target.side) { continue }
+            $relativePath = Get-DownloadPath $mod
+            $to = Join-Path $target.root $relativePath
+            if (Test-PinnedFile $to $mod.sha256) { continue }
+            Backup-UpdateFile $to (Join-Path $backup $relativePath)
+            [void](New-Item -ItemType Directory -Path (Split-Path -Parent $to) -Force)
+            Copy-Item -LiteralPath (Join-Path $cache $mod.file_name) -Destination $to -Force
         }
-        [void](New-Item -ItemType Directory -Path (Split-Path -Parent $to) -Force)
-        Copy-Item -LiteralPath (Join-Path $cache $mod.file_name) -Destination $to -Force
-    }
-    foreach ($old in $target.spec.retire) {
-        $relativePath = if ($old.Contains('/')) { $old } else { 'mods/' + $old }
-        $oldFile = Join-Path $target.root $relativePath
-        if (Test-Path -LiteralPath $oldFile -PathType Leaf) {
-            $backupFile = Join-Path $backup $relativePath
-            [void](New-Item -ItemType Directory -Path (Split-Path -Parent $backupFile) -Force)
-            Move-Item -LiteralPath $oldFile -Destination $backupFile
+        foreach ($old in $target.spec.retire) {
+            $relativePath = if ($old.Contains('/')) { $old } else { 'mods/' + $old }
+            $oldFile = Join-Path $target.root $relativePath
+            if (-not (Test-Path -LiteralPath $oldFile -PathType Leaf)) { continue }
+            Backup-UpdateFile $oldFile (Join-Path $backup $relativePath)
+            Remove-Item -LiteralPath $oldFile
         }
     }
+} catch {
+    for ($i = $changed.Count - 1; $i -ge 0; $i--) {
+        $file = $changed[$i]
+        try {
+            if ($file.original) {
+                Copy-Item -LiteralPath $file.original -Destination $file.path -Force
+            } elseif (Test-Path -LiteralPath $file.path -PathType Leaf) {
+                Remove-Item -LiteralPath $file.path
+            }
+        } catch {
+            Write-Warning ('Could not restore ' + $file.path + ' from ' + $file.original + '. ' + $_)
+        }
+    }
+    throw
+} finally {
+    foreach ($lock in $locks) { $lock.Dispose() }
+}
+
+foreach ($target in $targets) {
     Write-Host ("Updated " + $target.root + " to " + $plan.version)
 }

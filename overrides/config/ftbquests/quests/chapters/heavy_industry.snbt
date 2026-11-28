@@ -271,12 +271,12 @@
       optional: true
       dependencies: ["4A30000000000124"]
       tasks: [
-        { id: "4A31000000002500", type: "item", item: "immersiveengineering:sample_drill" }
+        { id: "4A31000000002500", type: "item", item: "immersivepetroleum:seismic_survey" }
         { id: "4A31000000002501", type: "checkmark" }
       ]
       shape: "circle"
       size: 0.88d
-      icon: { id: "immersiveengineering:sample_drill", count: 1 }
+      icon: { id: "immersivepetroleum:seismic_survey", count: 1 }
     }
     {
       id: "4A30000000000126"

@@ -6,6 +6,6 @@
   "client": ["LoginErrorMixin", "OptionsFooterMixin", "MenuBackgroundMixin", "MenuBlurMixin",
     "QuestViewportMixin", "WidgetSkinMixin", "FtbButtonSkinMixin", "SodiumButtonSkinMixin",
     "SodiumCategorySkinMixin", "JeiButtonSkinMixin", "CloudHeightMixin", "WorldTransitionBackgroundMixin",
-    "ClientLanguageMixin"],
+    "ClientLanguageMixin", "NetworkAnalyzerRenderMixin", "CreativeScrollbarMixin", "BeaconButtonMixin"],
   "injectors": {"defaultRequire": 1}
 }

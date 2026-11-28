@@ -1,10 +1,11 @@
-# Зафиксированный состав 1.1.0
+# Зафиксированный состав 1.1.1
 
-Файлов CurseForge на клиенте: 64. На сервере: 54.
+Файлов CurseForge на клиенте: 65. На сервере: 55.
 Собственные моды входят в комплект согласно указанной стороне.
 
 | Проект | Зафиксированный файл | Сторона |
 |---|---|---|
+| [ae2-jei-integration](https://www.curseforge.com/minecraft/mc-mods/ae2-jei-integration/files/7727898) | `ae2jeiintegration-1.2.1.jar` | both |
 | [ae2-network-analyser](https://www.curseforge.com/minecraft/mc-mods/ae2-network-analyser/files/7622554) | `AE2NetworkAnalyzer-1.21-2.1.5-neoforge.jar` | both |
 | [applied-energistics-2](https://www.curseforge.com/minecraft/mc-mods/applied-energistics-2/files/9519988) | `appliedenergistics2-19.2.19.jar` | both |
 | [applied-energistics-2-wireless-terminals](https://www.curseforge.com/minecraft/mc-mods/applied-energistics-2-wireless-terminals/files/8450398) | `ae2wtlib-19.5.1.jar` | both |
@@ -70,5 +71,5 @@
 | [xaeros-minimap](https://www.curseforge.com/minecraft/mc-mods/xaeros-minimap/files/9067173) | `xaerominimap-neoforge-1.21.1-26.6.0.jar` | client |
 | [xaeros-world-map](https://www.curseforge.com/minecraft/mc-mods/xaeros-world-map/files/9067277) | `xaeroworldmap-neoforge-1.21.1-1.47.0.jar` | client |
 | M1 | `m1packcompat-0.2.5.jar` | both |
-| M1 | `m1packclient-0.5.3.jar` | client |
+| M1 | `m1packclient-0.5.4.jar` | client |
 | [Datapack](https://github.com/Vladeezyy/reterraforged/releases/tag/v0.0.32-1.21.1) | `reterraforged-preset-1.21.1.zip` | server |

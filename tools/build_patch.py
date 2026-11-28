@@ -27,7 +27,7 @@ def side_mods(lock, side):
             if item['side'] in {'both', side}}
 
 
-def build_patch(previous, current, output):
+def build_patch(previous, current, output, download_cache=None):
     with ZipFile(previous) as before, ZipFile(current) as after:
         old_lock = json.loads(before.read('server/mods.lock.json'))
         new_lock = json.loads(after.read('server/mods.lock.json'))
@@ -48,6 +48,13 @@ def build_patch(previous, current, output):
             'Common.ps1': after.read('server/Common.ps1'),
             'README_RU.md': after.read(f'docs/UPDATE_{version}_RU.md'),
         }
+        if download_cache is not None:
+            for item in downloads:
+                filename = item['file_name']
+                artifact = (download_cache / filename).read_bytes()
+                if sha(artifact) != item['sha256']:
+                    raise ValueError(f'Invalid cached download: {filename}')
+                payload[f'downloads/{filename}'] = artifact
         deltas = {}
         for side in ('client', 'server'):
             old, new = [read_overrides(archive, side, lock)
@@ -60,9 +67,13 @@ def build_patch(previous, current, output):
             if removed - set(retired):
                 raise ValueError(f'Update requires removing non-mod files: {removed}')
             deltas[side] = {path: data for path, data in new.items() if old.get(path) != data}
+            baseline = next(item for name, item in old_side.items() if name.startswith(prefix))
+            replacement = next(item for name, item in new_side.items() if name.startswith(prefix))
             plan[side] = {
-                'baseline': next(name for name in old_side if name.startswith(prefix)),
-                'replacement': next(name for name in new_side if name.startswith(prefix)),
+                'baseline': baseline['file_name'],
+                'baseline_sha256': baseline['sha256'],
+                'replacement': replacement['file_name'],
+                'replacement_sha256': replacement['sha256'],
                 'retire': retired,
                 'files': [],
             }
@@ -100,5 +111,6 @@ if __name__ == '__main__':
     parser.add_argument('previous', type=Path)
     parser.add_argument('current', type=Path)
     parser.add_argument('--output', type=Path, default=ROOT / 'dist')
+    parser.add_argument('--download-cache', type=Path, help='include verified third-party downloads for offline updates')
     args = parser.parse_args()
-    print(build_patch(args.previous, args.current, args.output))
+    print(build_patch(args.previous, args.current, args.output, args.download_cache))

@@ -34,6 +34,34 @@ PANEL = {
     255: (121, 79, 52),
 }
 RECIPE_CARD = {**PANEL, 198: (186, 165, 142), 216: (214, 187, 151)}
+WINDOW_PANEL = {
+    **PANEL,
+    45: (23, 18, 15),
+    73: (48, 36, 29),
+    104: (67, 46, 34),
+    148: (54, 40, 32),
+    178: (147, 84, 38),
+}
+ACTIVE_WINDOW_PANEL = {**WINDOW_PANEL, 255: ORANGE, 85: (94, 53, 32)}
+ADVANCEMENT_WINDOW = {**WINDOW_PANEL, 198: (205, 165, 117), 255: ORANGE_HIGHLIGHT}
+VANILLA_WINDOW_SPRITES = {
+    'advancements/window.png',
+    'sprites/advancements/challenge_frame_unobtained.png',
+    'sprites/advancements/goal_frame_unobtained.png',
+    'sprites/advancements/task_frame_unobtained.png',
+    'sprites/container/beacon/button.png',
+    'sprites/container/beacon/button_disabled.png',
+    'sprites/container/beacon/button_highlighted.png',
+    'sprites/container/beacon/button_selected.png',
+    'sprites/container/crafter/disabled_slot.png',
+    'sprites/container/horse/chest_slots.png',
+    'sprites/social_interactions/background.png',
+    'sprites/statistics/header.png',
+} | {
+    f'sprites/container/{screen}/scroller{state}.png'
+    for screen in ('creative_inventory', 'loom', 'stonecutter', 'villager')
+    for state in ('', '_disabled')
+}
 CRAFT_ARROWS = {
     'container/inventory.png': (133, 27, 153, 48),
     'container/crafting_table.png': (93, 32, 116, 52),
@@ -151,6 +179,43 @@ def inventory_sprites(vanilla, jei):
                 (RESOURCES / metadata).write_bytes(archive.read(metadata))
 
 
+def vanilla_windows(vanilla, mods):
+    # Only screen-specific assets. Generic slots, widgets and status glyphs are shared.
+    overridden = set()
+    if mods is not None:
+        for path in sorted(mods.glob('*.jar')):
+            if path.name.startswith('m1packclient-'):
+                continue
+            with ZipFile(path) as mod:
+                overridden.update(name for name in mod.namelist() if name.startswith(VANILLA_GUI))
+
+    names = set(vanilla.namelist())
+    for name in sorted(names - overridden):
+        if not name.startswith(VANILLA_GUI) or not name.endswith('.png'):
+            continue
+        relative = name.removeprefix(VANILLA_GUI)
+        tab = relative.startswith(('sprites/advancements/tab_', 'sprites/container/creative_inventory/tab_'))
+        if not tab and relative not in VANILLA_WINDOW_SPRITES:
+            continue
+        original = Image.open(BytesIO(vanilla.read(name))).convert('RGBA')
+        active = relative.endswith(('_selected.png', '_highlighted.png')) or '_selected_' in relative
+        palette = ACTIVE_WINDOW_PANEL if active else WINDOW_PANEL
+        if relative == 'advancements/window.png':
+            palette = ADVANCEMENT_WINDOW
+        updated = tint_panel(original, palette, accent=relative == 'advancements/window.png')
+        if updated.tobytes() == original.tobytes():
+            if not relative.startswith('sprites/container/beacon/button'):
+                continue
+        # Other mods use these same sprite IDs. Route only the vanilla screens to the themed copy.
+        shared = relative.startswith(('sprites/container/creative_inventory/scroller',
+                                      'sprites/container/beacon/button'))
+        target = (f'assets/m1packclient/textures/gui/sprites/vanilla/{relative.removeprefix("sprites/")}'
+                  if shared else name)
+        save(updated, RESOURCES / target)
+        if name + '.mcmeta' in names:
+            (RESOURCES / (target + '.mcmeta')).write_bytes(vanilla.read(name + '.mcmeta'))
+
+
 def offset_mask(mask, x, y):
     shifted = Image.new('L', mask.size)
     shifted.paste(mask, (x, y))
@@ -211,11 +276,22 @@ def season_badge(label, tint, font_path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('minecraft_jar', type=Path)
-    parser.add_argument('jei_jar', type=Path)
-    parser.add_argument('russo_one_font', type=Path)
+    parser.add_argument('jei_jar', type=Path, nargs='?')
+    parser.add_argument('russo_one_font', type=Path, nargs='?')
+    parser.add_argument('--vanilla-windows-only', action='store_true')
+    parser.add_argument('--mods', type=Path, help='skip vanilla assets supplied by installed mods')
     args = parser.parse_args()
+    if args.mods is not None and not args.mods.is_dir():
+        parser.error('--mods must point to the installed mods directory')
+    if args.vanilla_windows_only:
+        with ZipFile(args.minecraft_jar) as vanilla:
+            vanilla_windows(vanilla, args.mods)
+        return
+    if args.jei_jar is None or args.russo_one_font is None:
+        parser.error('jei_jar and russo_one_font are required for the complete interface')
     with ZipFile(args.minecraft_jar) as vanilla, ZipFile(args.jei_jar) as jei:
         inventory_sprites(vanilla, jei)
+        vanilla_windows(vanilla, args.mods)
     for season, (ru, en, tint) in SEASONS.items():
         for language, label in (('ru', ru), ('en', en)):
             badge = season_badge(label, tint, args.russo_one_font)
