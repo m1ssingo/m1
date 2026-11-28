@@ -83,6 +83,9 @@ $properties = Join-Path $server 'server.properties'
 if (-not (Test-Path -LiteralPath $properties)) {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'server.properties') -Destination $properties
 }
+if ($lock.PSObject.Properties['world_datapacks']) {
+    Install-InitialWorldDatapacks $server $lock.world_datapacks
+}
 [IO.File]::WriteAllText((Join-Path $server 'eula.txt'), "eula=true`n", $utf8)
 Write-Host ''
 Write-Host 'Installation complete. Start the server using Start-Server.cmd.'

@@ -1,4 +1,4 @@
-# Исходники M1 SciFi 1.0.0
+# Исходники M1 SciFi 1.1.0
 
 Репозиторий содержит настройки сборки, квесты, ресурсы и код собственных модов. Готовые комплекты передаются отдельными архивами. [Установка игры](README_RU.md)
 
@@ -7,20 +7,22 @@
 | `mods.lock.json` | Minecraft 1.21.1, NeoForge 21.1.267, стороны установки, URL и контрольные суммы модов |
 | `overrides/` | Общие файлы клиента и сервера. Квесты лежат в `config/ftbquests/quests/`, этапы в `config/historystages/global/`, рецепты и достижения в `kubejs/data/`. |
 | `compat/` | `m1packcompat` 0.2.5. Блокировка базовой схемы Mekanism, совместимость Golem Core и History Stages, переходы Mekanism и проверка смены Colony Core, длительность суток и фильтр задания про склад. |
-| `client/` | `m1packclient` 0.5.2. Оформление меню и игровых окон, сезонные объявления, облака, клавиши, открытие рецепта из задачи FTB Quests и обзор главы. |
+| `client/` | `m1packclient` 0.5.3. Оформление меню и игровых окон, сезонные объявления, облака, клавиши, открытие рецепта из задачи FTB Quests и обзор главы. |
 | `client-overrides/` | Параметры Iris, Stellar View и шейдерного пресета для клиентского профиля. |
 | `server-template/` | Шаблон выделенного сервера Windows |
 | `testing/`, `tools/` | Диагностика и сборка архивов |
 
 Исходники двух собственных модов распространяются по [MIT](compat/LICENSE). Заставка и дорожка Ignition предоставлены авторами сборки. Регистрация книги находится в [ntm.json](overrides/kubejs/assets/m1prototype/guideme_guides/ntm.json), страницы и 3D-сцены — в [каталоге GuideME](overrides/kubejs/assets/m1prototype/guides/m1prototype/ntm/index.md).
 
-## Повторная упаковка 1.0.0
+## Повторная упаковка 1.1.0
 
-Для упаковки используйте Python 3.11 или новее и два JAR из `M1-SciFi-1.0.0.zip`.
+Для упаковки используйте Python 3.11 или новее и два JAR из `M1-SciFi-1.1.0.zip`.
 
 1. Из `server/overrides/mods/` полного архива извлеките `m1packcompat-0.2.5.jar` в `overrides/mods/` рабочего дерева.
-2. Откройте вложенный `client/M1-SciFi-1.0.0-CurseForge.zip`. Из его `overrides/mods/` извлеките `m1packclient-0.5.2.jar` в `client-overrides/mods/` рабочего дерева.
-3. Из корня рабочего дерева выполните `python tools/build_release.py --output dist`. При необходимости передайте `--verification` с JSON для версии 1.0.0 из `evidence/verification.json` полного архива.
+2. Откройте вложенный `client/M1-SciFi-1.1.0-CurseForge.zip`. Из его `overrides/mods/` извлеките `m1packclient-0.5.3.jar` в `client-overrides/mods/` рабочего дерева.
+3. Из корня рабочего дерева выполните `python tools/build_release.py --output dist`. При необходимости передайте `--verification` с JSON для версии 1.1.0 из `evidence/verification.json` полного архива.
+
+Для Distant Horizons и Photon в манифесте зафиксированы идентификаторы файлов CurseForge. Моды выделенного сервера и пресет ReTerraForged дополнительно зафиксированы по SHA-256.
 
 Упаковщик проверяет суммы SHA-256 обоих JAR по lock-файлу и сверяет общие файлы клиентского и серверного комплектов. [Список модов](docs/MODS.md)
 
@@ -43,7 +45,7 @@ java tools/AnimateMenuSmoke.java work/plume-fixed.m1a client/art/chimney-smoke.p
 
 Передайте `work/revised.m1a` в `build_client.py --animation`.
 
-Патч для установленного профиля можно собрать командой `python tools/build_patch.py ПРЕЖНИЙ_АРХИВ НОВЫЙ_АРХИВ --output dist`. Для сторонних модов сценарий использует зафиксированные ссылки и контрольные суммы.
+Для обновлений с прежним пресетом мира патч можно собрать командой `python tools/build_patch.py ПРЕЖНИЙ_АРХИВ НОВЫЙ_АРХИВ --output dist`. Сценарий скачивает файлы по зафиксированным ссылкам и сверяет SHA-256. При смене генерации используйте полный профиль и новый мир.
 
 При упаковке изменённых JAR обновите их SHA-256 в lock-файле рабочего дерева. `tools/resolve.py download` получает версии из lock-файла и записывает метаданные и суммы по скачанным JAR. Для повторной упаковки выпущенной версии достаточно исходного lock-файла и двух JAR из её архива.
 

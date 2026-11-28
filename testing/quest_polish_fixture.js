@@ -21,23 +21,28 @@ ServerEvents.commandRegistry(event => {
     const CraftingInput = Java.loadClass('net.minecraft.world.item.crafting.CraftingInput')
     const RecipeType = Java.loadClass('net.minecraft.world.item.crafting.RecipeType')
     const ArrayList = Java.loadClass('java.util.ArrayList')
+    const StageStates = Java.loadClass('net.bananemdnsa.historystages.api.stage.StageStates')
+    if (StageStates.isUnlockedGlobal('m1_proto_electronics', server.overworld()) !== open) {
+      console.warn('[M1-RADIO-QA] Set the electronics stage to ' + (open ? 'open' : 'locked') + ' before running this check')
+      return 0
+    }
     const symbols = {I:'minecraft:iron_ingot', C:'minecraft:copper_ingot', R:'minecraft:redstone',
-      B:'mekanism:basic_control_circuit', N:'minecraft:note_block', P:'minecraft:oak_planks', S:'minecraft:paper', '.':'minecraft:air'}
-    const patterns = {radio_block:'ICIRBRINI', speaker_block:'.P.PNP.C.', tuner:'..C.R.I..', memory_card:'R..S.....'}
+      T:'minecraft:redstone_torch', N:'minecraft:note_block', P:'minecraft:oak_planks', S:'minecraft:paper', '.':'minecraft:air'}
+    const patterns = {radio_block:'ICIRTRINI', speaker_block:'.P.PNP.C.', tuner:'..C.R.I..', memory_card:'R..S.....'}
     const valid = Object.keys(patterns).every(name => {
       const entries = new ArrayList()
       patterns[name].split('').forEach(symbol => entries.add(Item.of(symbols[symbol])))
       const recipe = server.getRecipeManager().getRecipeFor(RecipeType.CRAFTING,
         CraftingInput.of(3, 3, entries), server.overworld())
       const matches = recipe.isPresent() && String(recipe.get().id()) === 'm1prototype:openfm/' + name
-      if (matches !== open || (matches && String(recipe.get().value().getResultItem(server.registryAccess()).getId()) !== 'openfm:' + name)) {
+      if (!matches || String(recipe.get().value().getResultItem(server.registryAccess()).getId()) !== 'openfm:' + name) {
         console.warn('[M1-RADIO-QA] Unexpected match for ' + name + ' with research ' + open + ', got ' + (recipe.isPresent() ? String(recipe.get().id()) : 'no recipe'))
         return false
       }
       return true
     })
     if (!valid) return 0
-    console.info('[M1-RADIO-QA] All four crafting grids ' + (open ? 'open' : 'locked'))
+    console.info('[M1-RADIO-QA] All four crafting grids work with electronics ' + (open ? 'open' : 'locked'))
     return 1
   }
 
@@ -48,7 +53,7 @@ ServerEvents.commandRegistry(event => {
     const CommandReward = Java.loadClass('dev.ftb.mods.ftbquests.quest.reward.CommandReward')
     const dependencies = {}
     const nodes = {}
-    const chapterSizes = [18, 40, 32, 28, 26, 28, 29, 31, 35, 12, 8]
+    const chapterSizes = [18, 39, 32, 28, 26, 28, 29, 31, 35, 12, 8]
     chapterSizes[0xD] = 24
     chapterSizes[0xE] = 23
     const groups = new Set()
@@ -119,7 +124,19 @@ ServerEvents.commandRegistry(event => {
         })
       })
     })
-    require(optional === 210, 'Expected 210 optional quests, got ' + optional)
+    require(!nodes['4A10000000000137'], 'The old workshop radio quest still exists')
+    const radioKit = []
+    nodes['4A00000000000106'].getRewards().forEach(reward => {
+      if (!(reward instanceof ItemReward)) return
+      const item = reward.getItem()
+      const id = String(item.getId())
+      if (id.startsWith('openfm:')) {
+        require(item.getCount() === 1, 'Expected one item in the radio reward ' + id)
+        radioKit.push(id)
+      }
+    })
+    require(radioKit.sort().join(',') === 'openfm:radio_block,openfm:speaker_block,openfm:tuner', 'Missing first chapter radio reward')
+    require(optional === 209, 'Expected 209 optional quests, got ' + optional)
     require(groups.size === 4 && groups.has('Разное'), 'Missing chapter groups')
     require(links.length === 20 && links.every(id => nodes[id]), 'Broken in-book guide link')
 

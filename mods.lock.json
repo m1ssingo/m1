@@ -296,6 +296,19 @@
       "sha512": "aa388604c0031e3ceb1c051812f15e83ada65a3679cf5249dd2898248daf0028807ff1808847846d2b34f3d98675cd9040635de0c70628eaab0fb37656c324a0"
     },
     {
+      "slug": "distant-horizons",
+      "project_id": 508933,
+      "file_id": 9004764,
+      "file_name": "DistantHorizons-3.3.3-1.21.1-fabric-neoforge.jar",
+      "display_name": "Distant Horizons 3.3.3 for 1.21.1",
+      "published": "2026-09-29",
+      "release_type": 1,
+      "side": "client",
+      "required_dependencies": [],
+      "source": "https://www.curseforge.com/minecraft/mc-mods/distant-horizons/files/9004764",
+      "download_url": "https://edge.forgecdn.net/files/9004/764/DistantHorizons-3.3.3-1.21.1-fabric-neoforge.jar"
+    },
+    {
       "slug": "ex-pattern-provider",
       "project_id": 892005,
       "file_id": 9391213,
@@ -1021,6 +1034,20 @@
       "sha512": "bad3edf2d5adf6c0c11375260315ffa4ca75acfdc26d7815727ed5780d20f425098ce0158a50b9803a9e1fb6a760e56b7879dec92e5c3049dd9a33a3e823f433"
     },
     {
+      "slug": "photon-shader",
+      "project_id": 1312687,
+      "file_id": 9255112,
+      "file_name": "photon_v1.4.zip",
+      "display_name": "Photon Shaders v1.4",
+      "published": "2026-10-19",
+      "release_type": 1,
+      "side": "client",
+      "required_dependencies": [],
+      "source": "https://www.curseforge.com/minecraft/shaders/photon-shader/files/9255112",
+      "download_url": "https://edge.forgecdn.net/files/9255/112/photon_v1.4.zip",
+      "path": "shaderpacks/photon_v1.4.zip"
+    },
+    {
       "slug": "puzzles-lib",
       "project_id": 495476,
       "file_id": 9331322,
@@ -1057,6 +1084,21 @@
       ],
       "sha256": "5e36f2c69de008dc5795f730c84ab767688f15c810944b585485349a0c911261",
       "sha512": "a9d20e345faa9bcb297bd95ac9524205834804d1bb13518397dd4f7f62b352b08c3339ee7f7870d3669078ceeb33d5c31ea527aecce4b31d62ec1ff7d8b562c8"
+    },
+    {
+      "slug": "reterraforged-from-the-ashes",
+      "project_id": 1749029,
+      "file_id": 9702800,
+      "file_name": "reterraforged-0.0.32-neoforge-1.21.1.jar",
+      "display_name": "ReTerraForged 0.0.32 for Minecraft 1.21.1 (NeoForge)",
+      "size": 1903925,
+      "published": "2026-11-19T17:08:41Z",
+      "release_type": 1,
+      "side": "both",
+      "required_dependencies": [],
+      "source": "https://www.curseforge.com/minecraft/mc-mods/reterraforged-from-the-ashes/files/9702800",
+      "download_url": "https://github.com/Vladeezyy/reterraforged/releases/download/v0.0.32-1.21.1/reterraforged-0.0.32-neoforge-1.21.1.jar",
+      "sha256": "969e3d7cd7381e34c2f2ddf0b83cb8acf021675a70496f3cf72a41450f5197eb"
     },
     {
       "slug": "rhino",
@@ -1267,49 +1309,6 @@
       "sha512": "e90a1f1a2a4b1b095b6692e82b3f1bbf3aafa5653fa80759ac4243385ac1d10605b8713107847a9d0f5e8e4da161009aa3380ae20ca8f70784abfaa85e868492"
     },
     {
-      "slug": "tectonic",
-      "project_id": 686836,
-      "file_id": 8855043,
-      "file_name": "tectonic-3.0.28-neoforge-21.1.jar",
-      "display_name": "v3.0.28 ~ Neoforge 21.1",
-      "size": 451757,
-      "published": "2026-09-11T03:42:58.09Z",
-      "release_type": 1,
-      "side": "both",
-      "required_dependencies": [],
-      "source": "https://www.curseforge.com/minecraft/mc-mods/tectonic/files/8855043",
-      "download_url": "https://edge.forgecdn.net/files/8855/43/tectonic-3.0.28-neoforge-21.1.jar",
-      "metadata_paths": [
-        "META-INF/neoforge.mods.toml"
-      ],
-      "sha256": "cf188c70e7dd94f6e3a81cef9fe99f1151f13217809f7576aaedb0c3e6547ae1",
-      "sha512": "e07b9cb54f078b7bf74c925c5cebd6643f0b4c210b8f94474e68659b69468ece7d61432f70eafe7abaa1dfa798e4638aad297987c121dc127588c2623b7f7a81"
-    },
-    {
-      "slug": "terralith",
-      "project_id": 513688,
-      "file_id": 8222737,
-      "file_name": "Terralith_1.21.x_v2.6.2.jar",
-      "display_name": "v2.6.2 ~ Neoforge Mod 1.21.1",
-      "size": 2814865,
-      "published": "2026-06-09T17:42:56.33Z",
-      "release_type": 1,
-      "side": "both",
-      "required_dependencies": [
-        {
-          "slug": "lithostitched",
-          "project_id": 936015
-        }
-      ],
-      "source": "https://www.curseforge.com/minecraft/mc-mods/terralith/files/8222737",
-      "download_url": "https://edge.forgecdn.net/files/8222/737/Terralith_1.21.x_v2.6.2.jar",
-      "metadata_paths": [
-        "META-INF/neoforge.mods.toml"
-      ],
-      "sha256": "d38bd304897731b42f6c013cdc07e082e74411e80c74aabcee385251beb3b546",
-      "sha512": "35298f1682567f63dc16658b04cee5498b30819f1c05f9712b4480d7f5eb17059db3b13ab14f81a05fe257149d11ced2cce2030d3727c1747edd8657c53e2a85"
-    },
-    {
       "slug": "trash-cans",
       "project_id": 394535,
       "file_id": 9289326,
@@ -1379,8 +1378,8 @@
   "errors": [],
   "pack": {
     "name": "M1 SciFi",
-    "version": "1.0.0",
-    "status": "release"
+    "version": "1.1.0",
+    "status": "worldgen-update"
   },
   "neoforge": "21.1.267",
   "neoforge_installer": {
@@ -1397,9 +1396,9 @@
       "source": "compat/src"
     },
     {
-      "path": "mods/m1packclient-0.5.2.jar",
-      "file_name": "m1packclient-0.5.2.jar",
-      "sha256": "994a8eb25aea579ee973cc3c6248fb5cb5835bc641101e7e146af89c7716741b",
+      "path": "mods/m1packclient-0.5.3.jar",
+      "file_name": "m1packclient-0.5.3.jar",
+      "sha256": "14a62f29191f35e3c55cd1c5bff5eb60c0234b4d6a67875632c436592f37c26e",
       "side": "client",
       "source": "client/src",
       "license": "MIT (code); supplied image and audio assets"
@@ -1462,6 +1461,19 @@
     {
       "version": "1.0.0",
       "description": "First stable release with dimensional season titles and a black and orange interface."
+    },
+    {
+      "version": "1.1.0",
+      "description": "ReTerraForged world generation, Distant Horizons, optional Photon Shaders and an ungated OpenFM reward for completing First Days."
+    }
+  ],
+  "world_datapacks": [
+    {
+      "file_name": "reterraforged-preset-1.21.1.zip",
+      "size": 106201,
+      "sha256": "094abc5d59d20c76ba3723297c6ca9fefeefa9c9b445e50a908e2e6125eb7e75",
+      "source": "https://github.com/Vladeezyy/reterraforged/releases/tag/v0.0.32-1.21.1",
+      "download_url": "https://github.com/Vladeezyy/reterraforged/releases/download/v0.0.32-1.21.1/reterraforged-preset-1.21.1.zip"
     }
   ]
 }

@@ -12,6 +12,7 @@ chunk-loaders,402924,6832703,chunkloaders-1.2.9-neoforge-mc1.21.jar,both,6802c2b
 cucumber,272335,8035802,Cucumber-1.21.1-8.0.16.jar,both,371f9551c676b76a39d5580be28f5cfeff364e131ad138fbf7108aeb2712f43f,https://www.curseforge.com/minecraft/mc-mods/cucumber/files/8035802
 decocraft,79616,7899863,decocraft-3.0.11-1.21.1-neoforge.jar,both,b0589eb7d03b13bbf3b9c45df7f50db556a721882e9ad2bb6be0ff23e5a64526,https://www.curseforge.com/minecraft/mc-mods/decocraft/files/7899863
 deepfield-project,1759685,9598774,deepfield-neoforge-1.21.1-5.1.2.jar,both,07ba9f4c8e25800abcd998298570501e7087a5131383c1c3cbe38283e9095d25,https://www.curseforge.com/minecraft/mc-mods/deepfield-project/files/9598774
+distant-horizons,508933,9004764,DistantHorizons-3.3.3-1.21.1-fabric-neoforge.jar,client,,https://www.curseforge.com/minecraft/mc-mods/distant-horizons/files/9004764
 ex-pattern-provider,892005,9391213,ExtendedAE-1.21-2.2.43-neoforge.jar,both,d723ad922d51868eaa393aa6c5439ce21ead37562dc48f29a08ef5828e841838,https://www.curseforge.com/minecraft/mc-mods/ex-pattern-provider/files/9391213
 falling-tree,349559,6835168,FallingTree-1.21.1-1.21.1.11.jar,both,70ee147602d2239e7a093e166fdf0c0abcef959d5d457c0f8f3669ef9b483dc4,https://www.curseforge.com/minecraft/mc-mods/falling-tree/files/6835168
 farmers-delight,398521,8765184,FarmersDelight-1.21.1-1.3.4.jar,both,139ad7696462c89c03eea463f805abffa552526c5dadaadae221dd9624cb197c,https://www.curseforge.com/minecraft/mc-mods/farmers-delight/files/8765184
@@ -45,8 +46,10 @@ mezzconfig,1689768,9527937,mezz_config-1.21.1-neoforge-0.7.1-standalone.jar,both
 mutant-monsters,852665,7232511,MutantMonsters-v21.1.1-1.21.1-NeoForge.jar,both,1e20340a6642dcd6e43399292825f8cd84a079e0b917e36cf7341e787b626a4f,https://www.curseforge.com/minecraft/mc-mods/mutant-monsters/files/7232511
 ntm-continuum,1719328,9668367,hbm-neoforge-1.0.6-1.21.1.jar,both,fcbb0aace0c828cd92e63e4445d45066590cc50ce4a054d70370f8fe452009cb,https://www.curseforge.com/minecraft/mc-mods/ntm-continuum/files/9668367
 openfm,236839,8555115,openfm-neoforge-1.21.1-0.0.4.jar,both,3ca9be66c45e4d07ad75f7d579cfb46fb6b8ddce02e16ac942de750ce2929939,https://www.curseforge.com/minecraft/mc-mods/openfm/files/8555115
+photon-shader,1312687,9255112,photon_v1.4.zip,client,,https://www.curseforge.com/minecraft/shaders/photon-shader/files/9255112
 puzzles-lib,495476,9331322,puzzleslib-v21.1.66-mc1.21.1+neoforge.jar,both,cb02de7e1d4a133746ec7b43a64eddc2cb621122cdc49e134a15272f456c31f2,https://www.curseforge.com/minecraft/mc-mods/puzzles-lib/files/9331322
 resourceful-lib,570073,5973188,resourcefullib-neoforge-1.21-3.0.12.jar,both,5e36f2c69de008dc5795f730c84ab767688f15c810944b585485349a0c911261,https://www.curseforge.com/minecraft/mc-mods/resourceful-lib/files/5973188
+reterraforged-from-the-ashes,1749029,9702800,reterraforged-0.0.32-neoforge-1.21.1.jar,both,969e3d7cd7381e34c2f2ddf0b83cb8acf021675a70496f3cf72a41450f5197eb,https://www.curseforge.com/minecraft/mc-mods/reterraforged-from-the-ashes/files/9702800
 rhino,416294,8218748,rhino-2101.2.7-build.85.jar,both,95df92ce578b2504cb16d8c9fc285303bf062eb15452246a18e57b7cf091c19a,https://www.curseforge.com/minecraft/mc-mods/rhino/files/8218748
 serene-seasons,291874,6182596,SereneSeasons-neoforge-1.21.1-10.1.0.3.jar,both,86d89fce593f868cb6b542943c0f82850ca56970fe0327e401966d8d0420861d,https://www.curseforge.com/minecraft/mc-mods/serene-seasons/files/6182596
 sildurs-vibrant-shaders,544096,8889128,Sildur's Vibrant Shaders v2.02 Lite.zip,client,16746ee127e4c0b07f7e62018589100845338e633eea6bed8cf8c09939aa9eea,https://www.curseforge.com/minecraft/shaders/sildurs-vibrant-shaders/files/8889128
@@ -57,8 +60,6 @@ spark,361579,6225208,spark-1.10.124-neoforge.jar,both,647e8a81afbe414dba1df4ba15
 stellarview,865273,8734053,Stellar.View-1.21.1-0.5.3-NeoForge.jar,client,44bc557d13e92bb05db5f6ffdec1392e681a029a3807b53612afd0d471eee73d,https://www.curseforge.com/minecraft/mc-mods/stellarview/files/8734053
 supermartijn642s-config-lib,438332,5546996,supermartijn642configlib-1.1.8-neoforge-mc1.21.jar,both,d2ba7b839a2268e4e223457e813d11aa2476c3bf708a7bba691d8fc851778a4b,https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-config-lib/files/5546996
 supermartijn642s-core-lib,454372,9447150,supermartijn642corelib-1.1.26a-neoforge-mc1.21.jar,both,f7e032e74ab404062e2fa2fe224ba97e29b8f618ffbbdcf4cecb01076b3a41b6,https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-core-lib/files/9447150
-tectonic,686836,8855043,tectonic-3.0.28-neoforge-21.1.jar,both,cf188c70e7dd94f6e3a81cef9fe99f1151f13217809f7576aaedb0c3e6547ae1,https://www.curseforge.com/minecraft/mc-mods/tectonic/files/8855043
-terralith,513688,8222737,Terralith_1.21.x_v2.6.2.jar,both,d38bd304897731b42f6c013cdc07e082e74411e80c74aabcee385251beb3b546,https://www.curseforge.com/minecraft/mc-mods/terralith/files/8222737
 trash-cans,394535,9289326,trashcans-1.1.2-neoforge-mc1.21.jar,both,7759029b3d169cc0ed333ca771259a127db62848cc10356b9f4caaf385ba7464,https://www.curseforge.com/minecraft/mc-mods/trash-cans/files/9289326
 xaeros-minimap,263420,9067173,xaerominimap-neoforge-1.21.1-26.6.0.jar,client,d3398221b2262abfe2d394b588122e5b3fd2e4d8c4bf66a5fd357352fcf51b2e,https://www.curseforge.com/minecraft/mc-mods/xaeros-minimap/files/9067173
 xaeros-world-map,317780,9067277,xaeroworldmap-neoforge-1.21.1-1.47.0.jar,client,6a42b6f01bd96b496e5fcc07d4541bad1a699d9ec8ad58ad40d5dcfe23a7d4c7,https://www.curseforge.com/minecraft/mc-mods/xaeros-world-map/files/9067277

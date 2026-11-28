@@ -31,10 +31,17 @@ def build_patch(previous, current, output):
     with ZipFile(previous) as before, ZipFile(current) as after:
         old_lock = json.loads(before.read('server/mods.lock.json'))
         new_lock = json.loads(after.read('server/mods.lock.json'))
+        if old_lock.get('world_datapacks', []) != new_lock.get('world_datapacks', []):
+            raise ValueError('World preset changed; import the full profile and create a new world')
         old_version, version = [lock['pack']['version'] for lock in (old_lock, new_lock)]
         old_mods = {item['file_name']: item for item in old_lock['files']}
-        downloads = [item for item in new_lock['files']
-                     if old_mods.get(item['file_name'], {}).get('sha256') != item['sha256']]
+        downloads = [
+            item for item in new_lock['files']
+            if any(old_mods.get(item['file_name'], {}).get(key) != item.get(key)
+                   for key in ('project_id', 'file_id', 'sha256'))
+        ]
+        if any(not item.get('sha256') for item in downloads):
+            raise ValueError('Import the complete CurseForge profile for client files pinned only by CurseForge file ID')
         plan = {'version': version, 'shared': [], 'downloads': downloads}
         payload = {
             'Update-Pack.ps1': (ROOT / 'tools/Apply-Pack-Update.ps1').read_bytes(),

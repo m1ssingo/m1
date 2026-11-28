@@ -2,6 +2,7 @@
 """Resolve public CurseForge file metadata and download a pinned test set."""
 import concurrent.futures
 import hashlib
+import io
 import json
 import re
 import sys
@@ -46,8 +47,11 @@ ROOTS = [
  ('falling-tree',None,'both'),
  ('chunk-loaders',None,'both'),
  ('ftb-backups-3',None,'both'),
- ('tectonic',686836,'both'),
- ('terralith',None,'both'),
+ ('reterraforged-from-the-ashes',1749029,'both'),
+ ('distant-horizons',508933,'client'),
+ ('photon-shader',1312687,'client'),
+ ('sildurs-vibrant-shaders',544096,'client'),
+ ('irisshaders',455508,'client'),
  ('serene-seasons',291874,'both'),
  ('farmers-delight',398521,'both'),
  ('decocraft',79616,'both'),
@@ -92,17 +96,19 @@ def project_id(slug):
 
 def resolve_one(slug, pid, side):
     pid = pid or project_id(slug)
+    shader = slug in {'photon-shader', 'sildurs-vibrant-shaders'}
+    section, loader = ('shaders', 'Iris') if shader else ('mc-mods', 'NeoForge')
     candidates=[]
     for page in range(12):
         d = json_get(f'{pid}/files?pageIndex={page}&pageSize=50',f'{pid}-all-files-{page}.json')
         files=d.get('data') or []
-        candidates += [f for f in files if '1.21.1' in f.get('gameVersions',[]) and 'NeoForge' in f.get('gameVersions',[]) and f.get('status') == 4]
+        candidates += [f for f in files if '1.21.1' in f.get('gameVersions',[]) and loader in f.get('gameVersions',[]) and f.get('status') == 4]
         releases=[f for f in candidates if f.get('releaseType')==1]
         if releases or len(files)<50:
             break
     pool=[f for f in candidates if f.get('releaseType')==1] or candidates
     if not pool:
-        raise ValueError(f'No 1.21.1 NeoForge file for {slug} ({pid})')
+        raise ValueError(f'No 1.21.1 {loader} file for {slug} ({pid})')
     f=sorted(pool,key=lambda x:x['dateCreated'],reverse=True)[0]
     fid=f['id']
     deps=json_get(f'{pid}/files/{fid}/dependencies?pageSize=50',f'{pid}-{fid}-deps.json')
@@ -110,8 +116,9 @@ def resolve_one(slug, pid, side):
     return {'slug':slug,'project_id':pid,'file_id':fid,'file_name':f['fileName'],
         'display_name':f['displayName'],'size':f['fileLength'],'published':f['dateCreated'],
         'release_type':f['releaseType'],'side':side,'required_dependencies':required,
-        'source':'https://www.curseforge.com/minecraft/mc-mods/'+slug+'/files/'+str(fid),
-        'download_url':f'https://edge.forgecdn.net/files/{fid//1000}/{fid%1000}/{urllib.parse.quote(f["fileName"])}'}
+        'source':f'https://www.curseforge.com/minecraft/{section}/{slug}/files/{fid}',
+        'download_url':f'https://edge.forgecdn.net/files/{fid//1000}/{fid%1000:03d}/{urllib.parse.quote(f["fileName"])}',
+        **({'path': 'shaderpacks/' + f['fileName']} if shader else {})}
 
 def resolve():
     done={}; pending=list(ROOTS); errors=[]
@@ -141,24 +148,32 @@ def resolve():
     print('TOTAL',len(done),'ERRORS',len(errors),flush=True)
 
 def download_one(f):
-    out=ROOT/'work'/'jars'/f['file_name'];out.parent.mkdir(parents=True,exist_ok=True)
-    if not out.exists() or out.stat().st_size!=f['size']:
-        data=fetch(f['download_url'])
-        if len(data)!=f['size'] or not data.startswith(b'PK'):
-            raise ValueError(f'Invalid download for {f["slug"]}: {len(data)} bytes')
-        out.write_bytes(data)
-    with zipfile.ZipFile(out) as z:
+    out = ROOT / 'work' / 'jars' / f['file_name']
+    out.parent.mkdir(parents=True, exist_ok=True)
+    size, pinned = f.get('size'), f.get('sha256')
+
+    def matches(data):
+        return (data.startswith(b'PK') and (size is None or len(data) == size)
+                and (not pinned or hashlib.sha256(data).hexdigest() == pinned))
+
+    cached = out.read_bytes() if out.is_file() else b''
+    data = cached if matches(cached) else fetch(f['download_url'])
+    if not matches(data):
+        raise ValueError(f'Download does not match the pin for {f["slug"]}: {len(data)} bytes')
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
         corrupt=z.testzip()
         if corrupt:raise ValueError(f'Corrupt entry {corrupt} in {out.name}')
         f['metadata_paths']=[x for x in ['META-INF/neoforge.mods.toml','META-INF/mods.toml','fabric.mod.json'] if x in z.namelist()]
-    data=out.read_bytes()
+    if data is not cached:
+        out.write_bytes(data)
+    f['size'] = len(data)
     f['sha256']=hashlib.sha256(data).hexdigest()
     f['sha512']=hashlib.sha512(data).hexdigest()
     print('DOWNLOADED',f['slug'],len(data),flush=True)
     return f
 
 def download():
-    lock=json.loads((ROOT/'mods.lock.json').read_text())
+    lock=json.loads((ROOT/'mods.lock.json').read_text(encoding='utf-8'))
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:
         results=[]
         for f in ex.map(download_one,lock['files']):results.append(f)

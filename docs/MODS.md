@@ -1,6 +1,6 @@
-# Зафиксированный состав 1.0.0
+# Зафиксированный состав 1.1.0
 
-Файлов CurseForge на клиенте: 63. На сервере: 55.
+Файлов CurseForge на клиенте: 64. На сервере: 54.
 Собственные моды входят в комплект согласно указанной стороне.
 
 | Проект | Зафиксированный файл | Сторона |
@@ -18,6 +18,7 @@
 | [cucumber](https://www.curseforge.com/minecraft/mc-mods/cucumber/files/8035802) | `Cucumber-1.21.1-8.0.16.jar` | both |
 | [decocraft](https://www.curseforge.com/minecraft/mc-mods/decocraft/files/7899863) | `decocraft-3.0.11-1.21.1-neoforge.jar` | both |
 | [deepfield-project](https://www.curseforge.com/minecraft/mc-mods/deepfield-project/files/9598774) | `deepfield-neoforge-1.21.1-5.1.2.jar` | both |
+| [distant-horizons](https://www.curseforge.com/minecraft/mc-mods/distant-horizons/files/9004764) | `DistantHorizons-3.3.3-1.21.1-fabric-neoforge.jar` | client |
 | [ex-pattern-provider](https://www.curseforge.com/minecraft/mc-mods/ex-pattern-provider/files/9391213) | `ExtendedAE-1.21-2.2.43-neoforge.jar` | both |
 | [falling-tree](https://www.curseforge.com/minecraft/mc-mods/falling-tree/files/6835168) | `FallingTree-1.21.1-1.21.1.11.jar` | both |
 | [farmers-delight](https://www.curseforge.com/minecraft/mc-mods/farmers-delight/files/8765184) | `FarmersDelight-1.21.1-1.3.4.jar` | both |
@@ -51,8 +52,10 @@
 | [mutant-monsters](https://www.curseforge.com/minecraft/mc-mods/mutant-monsters/files/7232511) | `MutantMonsters-v21.1.1-1.21.1-NeoForge.jar` | both |
 | [ntm-continuum](https://www.curseforge.com/minecraft/mc-mods/ntm-continuum/files/9668367) | `hbm-neoforge-1.0.6-1.21.1.jar` | both |
 | [openfm](https://www.curseforge.com/minecraft/mc-mods/openfm/files/8555115) | `openfm-neoforge-1.21.1-0.0.4.jar` | both |
+| [photon-shader](https://www.curseforge.com/minecraft/shaders/photon-shader/files/9255112) | `photon_v1.4.zip` | client |
 | [puzzles-lib](https://www.curseforge.com/minecraft/mc-mods/puzzles-lib/files/9331322) | `puzzleslib-v21.1.66-mc1.21.1+neoforge.jar` | both |
 | [resourceful-lib](https://www.curseforge.com/minecraft/mc-mods/resourceful-lib/files/5973188) | `resourcefullib-neoforge-1.21-3.0.12.jar` | both |
+| [reterraforged-from-the-ashes](https://www.curseforge.com/minecraft/mc-mods/reterraforged-from-the-ashes/files/9702800) | `reterraforged-0.0.32-neoforge-1.21.1.jar` | both |
 | [rhino](https://www.curseforge.com/minecraft/mc-mods/rhino/files/8218748) | `rhino-2101.2.7-build.85.jar` | both |
 | [serene-seasons](https://www.curseforge.com/minecraft/mc-mods/serene-seasons/files/6182596) | `SereneSeasons-neoforge-1.21.1-10.1.0.3.jar` | both |
 | [sildurs-vibrant-shaders](https://www.curseforge.com/minecraft/shaders/sildurs-vibrant-shaders/files/8889128) | `Sildur's Vibrant Shaders v2.02 Lite.zip` | client |
@@ -63,10 +66,9 @@
 | [stellarview](https://www.curseforge.com/minecraft/mc-mods/stellarview/files/8734053) | `Stellar.View-1.21.1-0.5.3-NeoForge.jar` | client |
 | [supermartijn642s-config-lib](https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-config-lib/files/5546996) | `supermartijn642configlib-1.1.8-neoforge-mc1.21.jar` | both |
 | [supermartijn642s-core-lib](https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-core-lib/files/9447150) | `supermartijn642corelib-1.1.26a-neoforge-mc1.21.jar` | both |
-| [tectonic](https://www.curseforge.com/minecraft/mc-mods/tectonic/files/8855043) | `tectonic-3.0.28-neoforge-21.1.jar` | both |
-| [terralith](https://www.curseforge.com/minecraft/mc-mods/terralith/files/8222737) | `Terralith_1.21.x_v2.6.2.jar` | both |
 | [trash-cans](https://www.curseforge.com/minecraft/mc-mods/trash-cans/files/9289326) | `trashcans-1.1.2-neoforge-mc1.21.jar` | both |
 | [xaeros-minimap](https://www.curseforge.com/minecraft/mc-mods/xaeros-minimap/files/9067173) | `xaerominimap-neoforge-1.21.1-26.6.0.jar` | client |
 | [xaeros-world-map](https://www.curseforge.com/minecraft/mc-mods/xaeros-world-map/files/9067277) | `xaeroworldmap-neoforge-1.21.1-1.47.0.jar` | client |
 | M1 | `m1packcompat-0.2.5.jar` | both |
-| M1 | `m1packclient-0.5.2.jar` | client |
+| M1 | `m1packclient-0.5.3.jar` | client |
+| [Datapack](https://github.com/Vladeezyy/reterraforged/releases/tag/v0.0.32-1.21.1) | `reterraforged-preset-1.21.1.zip` | server |

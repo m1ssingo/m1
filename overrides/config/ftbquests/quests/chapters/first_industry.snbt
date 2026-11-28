@@ -449,22 +449,6 @@
       icon: { id: "ae2:guide", count: 1 }
     }
     {
-      id: "4A10000000000137"
-      tasks: [
-        { id: "4B10000000003700", type: "item", item: "openfm:radio_block" }
-        { id: "4B10000000003701", type: "item", item: "openfm:speaker_block" }
-        { id: "4B10000000003702", type: "item", item: "openfm:tuner" }
-        { id: "4B10000000003703", type: "checkmark" }
-      ]
-      dependencies: ["4A10000000000107"]
-      optional: true
-      x: 12.47d
-      y: 1.8125d
-      shape: "circle"
-      size: 0.88d
-      icon: { id: "openfm:radio_block", count: 1 }
-    }
-    {
       id: "4A10000000000138"
       x: 10.585d
       y: -2.175d

@@ -70,6 +70,11 @@
     }
     {
       id: "4A00000000000106"
+      rewards: [
+        { id: "5D00000120000001", type: "item", item: "openfm:radio_block" }
+        { id: "5D00000120000002", type: "item", item: "openfm:speaker_block" }
+        { id: "5D00000120000003", type: "item", item: "openfm:tuner" }
+      ]
       tasks: [
         { id: "4B00000000000600", type: "item", item: "minecraft:clay_ball", count: 4 }
         { id: "4B00000000000601", type: "item", item: "minecraft:brick", count: 4 }

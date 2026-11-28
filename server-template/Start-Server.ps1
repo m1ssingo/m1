@@ -9,6 +9,9 @@ $argsFile = 'libraries/net/neoforged/neoforge/' + $lock.neoforge + '/win_args.tx
 if (-not (Test-NeoForgeServer -ServerPath $server -Version $lock.neoforge)) {
     throw 'NeoForge installation is incomplete. Run Install-Server.ps1 first.'
 }
+if ($lock.PSObject.Properties['world_datapacks']) {
+    Install-InitialWorldDatapacks $server $lock.world_datapacks
+}
 Push-Location $server
 try {
     & $java '-Xms1G' ('-Xmx' + $MemoryGB + 'G') '-XX:ActiveProcessorCount=4' ('@' + $argsFile) 'nogui'

@@ -6,6 +6,7 @@ import html
 import io
 import json
 from pathlib import Path, PurePosixPath
+import re
 import tempfile
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
@@ -66,6 +67,14 @@ def build(output, verification):
     assert all(d['project_id'] in projects for entry in files for d in entry['required_dependencies'])
     client_files = [entry for entry in files if entry['side'] != 'server']
     server_files = [entry for entry in files if entry['side'] != 'client']
+    world_datapacks = lock.get('world_datapacks', [])
+    for entry in [*server_files, *world_datapacks]:
+        if not re.fullmatch(r'[0-9a-f]{64}', entry.get('sha256') or ''):
+            raise ValueError(f'Server download needs a pinned SHA-256: {entry["file_name"]}')
+    for entry in world_datapacks:
+        filename = PurePosixPath(entry['file_name'])
+        if filename.name != entry['file_name'] or '\\' in entry['file_name'] or filename.suffix != '.zip':
+            raise ValueError(f'Invalid world datapack filename: {entry["file_name"]}')
     common = files_under('overrides')
     client_source = files_under('client-overrides')
     clients = {'overrides/' + path.removeprefix('client-overrides/'): data
@@ -110,6 +119,8 @@ def build(output, verification):
         summary.append(f'| [{entry["slug"]}]({entry["source"]}) | `{entry["file_name"]}` | {entry["side"]} |')
     for entry in lock['extra_files']:
         summary.append(f'| M1 | `{entry["file_name"]}` | {entry["side"]} |')
+    for entry in world_datapacks:
+        summary.append(f'| [Datapack]({entry["source"]}) | `{entry["file_name"]}` | server |')
     docs['docs/MODS.md'] = ('\n'.join(summary) + '\n').encode('utf-8')
     code = {**server_template, **common, **client_source, **docs}
     for directory in ('compat', 'client', 'tools', 'testing'):

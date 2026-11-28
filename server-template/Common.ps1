@@ -84,3 +84,28 @@ function Get-PinnedFile {
         }
     }
 }
+
+function Install-InitialWorldDatapacks {
+    param([string]$ServerPath, [object[]]$Datapacks)
+    if (-not $Datapacks) { return }
+
+    $properties = Join-Path $ServerPath 'server.properties'
+    $setting = Select-String -LiteralPath $properties -Pattern '^\s*level-name\s*[:=]\s*(.*?)\s*$' |
+        Select-Object -Last 1
+    $name = if ($setting -and $setting.Matches[0].Groups[1].Value) {
+        $setting.Matches[0].Groups[1].Value
+    } else { 'world' }
+    $root = [IO.Path]::GetFullPath($ServerPath).TrimEnd([char[]]"\/") + [IO.Path]::DirectorySeparatorChar
+    $world = [IO.Path]::GetFullPath((Join-Path $root $name))
+    if (-not $world.StartsWith($root, [StringComparison]::OrdinalIgnoreCase)) {
+        throw 'The world directory must be inside the server directory.'
+    }
+    if ((Test-Path -LiteralPath (Join-Path $world 'level.dat')) -or
+        (Test-Path -LiteralPath (Join-Path $world 'level.dat_old'))) { return }
+
+    $folder = Join-Path $world 'datapacks'
+    [void](New-Item -ItemType Directory -Path $folder -Force)
+    foreach ($pack in $Datapacks) {
+        Get-PinnedFile $pack.download_url (Join-Path $folder $pack.file_name) $pack.sha256
+    }
+}
